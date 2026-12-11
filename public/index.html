@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f27ce">
+<title>SyncBeat</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2f27ce;--ink:#120d3c;--sun:#ffc21a;--pink:#ff4d8d;--mint:#1fd5a5;--w:#fff;--sh:6px 6px 0 var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);background:var(--bg) radial-gradient(#ffffff26 1.5px,transparent 1.5px) 0 0/22px 22px;font:16px/1.5 'Hind Siliguri',system-ui,sans-serif}
+h1,h2,.disp{font-family:'Bricolage Grotesque','Hind Siliguri',system-ui,sans-serif;margin:0}
+button,input{font:inherit;color:inherit}
+button{color:var(--ink);cursor:pointer;border:3px solid var(--ink);background:var(--w);border-radius:12px;padding:8px 14px;font-weight:600;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.pri{background:var(--pink);color:#fff}.sun{background:var(--sun)}
+header,main{max-width:1060px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;padding-bottom:18px;flex-wrap:wrap}
+.logo{font-size:34px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.pill{display:flex;align-items:center;gap:10px;background:var(--sun);border:3px solid var(--ink);border-radius:999px;padding:4px 6px 4px 18px;box-shadow:3px 3px 0 var(--ink)}
+.pill b{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;letter-spacing:.14em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-bottom:40px}
+@media(max-width:840px){.grid{grid-template-columns:1fr}}
+.card{background:var(--w);border:3px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:24px}
+.card h2{font-size:22px;margin-bottom:10px}
+.mut{opacity:.7;font-size:14px}
+/* stage */
+.stagecard{background:var(--pink)}
+.stage{--s:min(330px,76vw);position:relative;width:var(--s);height:var(--s);margin:6px auto 14px}
+.ring{position:absolute;inset:0;animation:spin 40s linear infinite}
+.ring i{position:absolute;top:50%;left:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);transform:rotate(var(--a)) translateY(calc(var(--s)/-2 + 10px))}
+.ring i.me{background:var(--mint);width:26px;height:26px;margin:-13px}
+.disc{position:absolute;inset:14%;border-radius:50%;transform:scale(var(--k,1));transition:transform .06s}
+.spin{position:absolute;inset:0;border-radius:50%;border:3px solid var(--ink);animation:spin 5s linear infinite;animation-play-state:paused;
+  background:conic-gradient(#fff0 0 18%,#ffffff40 24%,#fff0 30% 68%,#ffffff40 74%,#fff0 80%),repeating-radial-gradient(circle,#1d1660 0 3px,#120d3c 3px 6px)}
+.on .spin{animation-play-state:running}
+.lab{position:absolute;inset:33%;border-radius:50%;background:var(--sun);border:3px solid var(--ink);display:grid;place-items:center;text-align:center;font-weight:800;font-size:14px;line-height:1.1;padding:4px 4px 22px}
+.lab span{position:absolute;bottom:12%;background:var(--ink);color:#fff;border-radius:6px;padding:0 5px;font-size:11px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ring,.spin{animation:none}}
+.np{font-size:24px;font-weight:800;line-height:1.15;text-align:center;color:#fff;text-shadow:2px 2px 0 var(--ink);min-height:30px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#viz{display:block;width:100%;height:64px;margin:8px 0}
+.ctl{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.ctl svg{width:22px;height:22px;fill:var(--ink);display:block}.pri svg{fill:#fff}
+.ctl .big{width:64px;height:64px;border-radius:50%;padding:0;display:grid;place-items:center}.big svg{width:28px;height:28px}
+.seek{display:flex;gap:10px;align-items:center;margin-top:14px;color:#fff;font-weight:600}
+input[type=range]{flex:1;accent-color:var(--ink);height:24px;min-width:0}
+.sub{display:flex;gap:14px;justify-content:center;margin-top:12px;align-items:center;color:#fff;font-size:14px;flex-wrap:wrap}
+button[aria-pressed=true]{background:var(--sun)}
+/* add */
+.add{display:flex;gap:8px;flex-wrap:wrap}
+.add input[type=text]{flex:1;min-width:180px;border:3px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.chips span{border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13px;font-weight:600}
+.drop{margin-top:12px;border:3px dashed var(--ink);border-radius:14px;padding:12px;text-align:center;font-weight:600;cursor:pointer}
+.drag .drop{background:var(--sun)}
+ul{list-style:none;margin:10px 0 0;padding:0}
+.res li,.q li{display:flex;gap:10px;align-items:center;padding:8px;border:2px solid transparent;border-radius:12px;cursor:pointer}
+.res li:hover,.q li:hover{border-color:var(--ink);background:#fff8e0}
+.res img{width:84px;border-radius:8px;border:2px solid var(--ink)}
+.res .a,.q .t{font-weight:600;line-height:1.25}.q .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q li.cur{background:var(--sun);border-color:var(--ink)}
+.res li.wait,.q li.wait{cursor:default;opacity:.7;font-style:italic}.res li.wait:hover,.q li.wait:hover{border-color:transparent;background:none}
+.badge{font-size:11px;font-weight:700;border:2px solid var(--ink);border-radius:6px;padding:0 6px;background:var(--mint)}
+.badge.YouTube{background:#ff5a4e;color:#fff}.badge.Facebook{background:#5b8cff;color:#fff}.badge.Instagram{background:var(--pink);color:#fff}.badge.Upload{background:var(--sun)}
+.q button{padding:0 8px;box-shadow:none;border-width:2px}
+.mint{background:var(--mint)}
+.devs{display:flex;gap:6px;flex-wrap:wrap}.devs span{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:0 10px;font-weight:600}
+.inv{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap}.inv img{width:110px;height:110px;border:3px solid var(--ink);border-radius:12px;background:#fff}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-weight:600;max-width:90vw;z-index:20}
+#toast.err{background:#d92d20}
+#toast:empty{display:none}
+#gate{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;padding:20px}
+#gate .card{max-width:420px;text-align:center;margin:0}
+#gate h1{font-size:48px;font-weight:800}
+#gate input{width:100%;border:3px solid var(--ink);border-radius:12px;padding:10px;margin:12px 0;text-align:center}
+</style>
+</head>
+<body>
+<div id="gate"><div class="card">
+  <h1>SyncBeat</h1>
+  <p>Room <b id="gcode"></b> — সবাই একসাথে একই গান শুনবে।</p>
+  <input id="name" maxlength="20" placeholder="এই ডিভাইসের নাম (যেমন: Robiul-এর ফোন)" aria-label="Device name">
+  <button class="pri" id="go" style="font-size:20px;padding:12px 26px">Join &amp; enable sound</button>
+</div></div>
+
+<header>
+  <h1 class="logo">SyncBeat</h1>
+  <div class="pill"><span class="mut">Room</span><b id="code"></b><button id="copy" class="sun" style="box-shadow:none">Copy link</button></div>
+</header>
+<main class="grid">
+  <section>
+    <div class="card stagecard" id="stagecard">
+      <div class="stage" id="stage"><div class="ring" id="ring"></div>
+        <div class="disc" id="disc"><div class="spin"></div><div class="lab"><div id="lab">SyncBeat</div><span id="labs"></span></div></div></div>
+      <div class="np" id="np">কিছু বাজছে না</div>
+      <canvas id="viz" width="600" height="64" aria-hidden="true"></canvas>
+      <div class="ctl">
+        <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="pri big" id="pp" aria-label="Play"></button>
+        <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="seek"><span id="t0">0:00</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek"><span id="t1">0:00</span></div>
+      <div class="sub"><button id="loop" aria-pressed="false">Repeat</button>
+        <label>Volume <input id="vol" type="range" min="0" max="1" step="0.01" value="1" style="width:110px;flex:none"></label></div>
+    </div>
+    <div class="card mint"><h2>Devices</h2><div class="devs" id="devs"></div>
+      <div class="inv"><img id="qr" alt="Scan to join"><div><b>QR scan করে join করো</b><div class="mut" id="invt"></div></div></div></div>
+  </section>
+  <section>
+    <div class="card" id="addcard">
+      <h2>গান যোগ করো</h2>
+      <div class="add"><input type="text" id="inp" placeholder="গানের নাম লেখো, অথবা লিংক paste করো" autocomplete="off" aria-label="Search or paste link">
+        <button class="pri" id="addb">Add</button></div>
+      <div class="chips"><span style="background:#ff5a4e;color:#fff">YouTube</span><span style="background:#5b8cff;color:#fff">Facebook</span><span style="background:var(--pink);color:#fff">Instagram</span><span style="background:var(--sun)">Upload</span><span>যেকোনো লিংক</span></div>
+      <div class="drop" id="drop">Audio / video file এখানে drop করো বা ক্লিক করো</div><input id="file" type="file" accept="audio/*,video/*" hidden>
+      <ul class="res" id="res"></ul>
+    </div>
+    <div class="card"><h2>Queue</h2><ul class="q" id="q"></ul><p class="mut" id="empty">Queue খালি। উপরে একটা গান যোগ করো।</p></div>
+    <details class="card sun"><summary class="disp" style="cursor:pointer;font-size:20px;font-weight:800">Sync tuning</summary>
+      <p class="mut">এই ডিভাইসে সাউন্ড দেরিতে এলে (Bluetooth হলে সাধারণত ১০০–২৫০ ms) স্লাইডার বাড়াও।</p>
+      <input id="lat" type="range" min="0" max="500" step="5" value="0" style="width:75%"> <b id="latv">0 ms</b></details>
+  </section>
+</main>
+<div id="warn" class="card" style="position:fixed;top:10px;left:10px;right:10px;z-index:25;background:#ffd9d4;margin:0" hidden></div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const fmt=s=>isFinite(s)&&s>0?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const IC={play:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
+if(!location.hash) location.hash=Math.random().toString(36).slice(2,8).toUpperCase();
+const room=location.hash.slice(1).replace(/\W/g,'').toUpperCase();
+$('#code').textContent=$('#gcode').textContent=room; $('#name').value=store.get('sb_name')||'';
+const now=()=>performance.timeOrigin+performance.now();
+let devName='Device',ws,off=0,best={rtt:1e9},ctx,gain,an,src,st={q:[],devs:[]},gen=0,info=null,manual=0,loads={},dur={},myId,pending=[],joined=false,lanUrl=null,tt;
+const serverNow=()=>now()+off, send=m=>ws&&ws.readyState===1&&ws.send(JSON.stringify(m));
+function toast(s,err){const t=$('#toast');t.textContent=s||'';t.className=err?'err':'';clearTimeout(tt);if(s)tt=setTimeout(()=>t.textContent='',err?6000:2500)}
+
+/* ---- connection + clock sync ---- */
+function connect(){
+  ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
+  ws.onopen=()=>{send({t:'join',room,name:devName});syncClock()};
+  ws.onmessage=e=>{const m=JSON.parse(e.data);
+    if(m.t==='pong'){const n=now(),rtt=n-m.c;if(rtt<best.rtt){best={rtt,off:m.s+rtt/2-n};off=best.off}}
+    else if(m.t==='hello')myId=m.id;
+    else if(m.t==='state'){st=m;render();apply()}};
+  ws.onclose=()=>setTimeout(connect,1500);
+}
+function syncClock(){best={rtt:1e9};for(let i=0;i<10;i++)setTimeout(()=>send({t:'ping',c:now()}),i*120)}
+setInterval(syncClock,15000);
+
+/* ---- audio engine: decode once, start at the same server-time on every device ---- */
+const load=t=>loads[t.id]||(loads[t.id]=fetch(t.url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>ctx.decodeAudioData(a)).then(b=>(dur[t.id]=b.duration,b)).catch(e=>{delete loads[t.id];throw e}));
+function stop(){if(src){src.onended=null;try{src.stop()}catch{}src=null}info=null}
+async function apply(){
+  const g=++gen;stop();if(!ctx||!st.cur)return;
+  const i=st.q.findIndex(x=>x.id===st.cur),t=st.q[i];if(!t)return;
+  if(st.q[i+1])load(st.q[i+1]).catch(()=>{});
+  const b=await load(t).catch(()=>{toast('এই ট্র্যাক লোড হয়নি — আবার try করো',1);return null});
+  if(!b||g!==gen||!st.playing)return;
+  let d=(st.startAt-serverNow()-manual-(ctx.outputLatency||0)*1000)/1000,pos=st.pos;
+  if(d<0){pos-=d;d=0}
+  if(pos>=b.duration){send({t:'ended',id:t.id});return}
+  src=ctx.createBufferSource();src.buffer=b;src.connect(gain);src.start(ctx.currentTime+d,pos);
+  src.onended=()=>{if(g===gen)send({t:'ended',id:t.id})};
+  info={at:ctx.currentTime+d,pos};
+}
+
+/* ---- UI ---- */
+function render(){
+  const cur=st.q.find(x=>x.id===st.cur),n=st.devs.length;
+  $('#stagecard').classList.toggle('on',!!st.playing);
+  $('#np').textContent=cur?cur.title:'কিছু বাজছে না';
+  $('#lab').textContent=cur?cur.src:'SyncBeat';$('#labs').textContent=n+(n>1?' devices':' device');
+  $('#pp').innerHTML=st.playing?IC.pause:IC.play;$('#pp').setAttribute('aria-label',st.playing?'Pause':'Play');
+  $('#loop').setAttribute('aria-pressed',!!st.loop);
+  const ring=$('#ring');ring.innerHTML='';
+  st.devs.slice(0,24).forEach((d,i)=>{const e=el('i',d.id===myId?'me':'');e.style.setProperty('--a',(i*360/Math.min(n,24))+'deg');e.title=d.name;ring.append(e)});
+  const dv=$('#devs');dv.innerHTML='';st.devs.forEach(d=>dv.append(el('span','',d.name+(d.id===myId?' (তুমি)':''))));
+  const q=$('#q');q.innerHTML='';$('#empty').hidden=st.q.length>0||pending.length>0;
+  st.q.forEach(t=>{const li=el('li',t.id===st.cur?'cur':'');li.append(el('span','badge '+t.src,t.src),el('span','t',t.title));
+    const x=el('button','','✕');x.setAttribute('aria-label','Remove');x.onclick=e=>{e.stopPropagation();send({t:'remove',id:t.id})};li.append(x);
+    li.onclick=()=>send({t:'play',id:t.id});q.append(li)});
+  pending.forEach(p=>q.append(el('li','wait','⏳ '+p)));
+  if('mediaSession' in navigator&&cur){navigator.mediaSession.metadata=new MediaMetadata({title:cur.title,artist:'SyncBeat · '+cur.src});
+    [['play',()=>send({t:'play'})],['pause',()=>send({t:'pause'})],['nexttrack',()=>send({t:'next'})],['previoustrack',()=>send({t:'prev'})]].forEach(([a,f])=>{try{navigator.mediaSession.setActionHandler(a,f)}catch{}})}
+}
+const cv=$('#viz'),cx=cv.getContext('2d'),COL=['#ffc21a','#fff','#120d3c'];let fd;
+(function frame(){requestAnimationFrame(frame);
+  if(info&&ctx&&st.cur){const d=dur[st.cur]||0,p=st.playing?Math.max(0,ctx.currentTime-info.at)+info.pos:st.pos;
+    if(!$('#seek').matches(':active')){$('#seek').max=d||1;$('#seek').value=p}$('#t0').textContent=fmt(p);$('#t1').textContent=fmt(d)}
+  else{const d=st.cur?dur[st.cur]||0:0;$('#t0').textContent=fmt(st.cur?st.pos:0);$('#t1').textContent=fmt(d)}
+  cx.clearRect(0,0,cv.width,cv.height);if(!an||!st.playing)return;
+  an.getByteFrequencyData(fd);const B=40,w=cv.width/B;
+  for(let i=0;i<B;i++){const v=fd[i+1]/255,h=Math.max(3,v*cv.height);cx.fillStyle=COL[i%3];cx.fillRect(i*w+2,cv.height-h,w-4,h)}
+  let bass=0;for(let i=0;i<6;i++)bass+=fd[i];$('#disc').style.setProperty('--k',1+bass/1530*.1);
+})();
+
+/* ---- adding music ---- */
+async function addTrack(label,req){pending.push(label);render();
+  try{const r=await req,j=await r.json();if(j.error)throw Error(j.error);send({t:'add',track:j});toast('যোগ হয়েছে: '+j.title)}
+  catch(e){toast(e.message||'কিছু ভুল হয়েছে',1)}
+  pending.splice(pending.indexOf(label),1);render()}
+const resolve=(u,l)=>addTrack(l||u,fetch('/api/resolve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u})}));
+async function go(){const v=$('#inp').value.trim();if(!v)return;
+  if(/^https?:\/\//i.test(v)){$('#res').innerHTML='';$('#inp').value='';return resolve(v,'লিংক থেকে audio আনা হচ্ছে…')}
+  const ul=$('#res');ul.innerHTML='';ul.append(el('li','wait','⏳ YouTube-এ খুঁজছি… (প্রথমবার ১০–২০ সেকেন্ড লাগতে পারে)'));
+  try{const r=await fetch('/api/search?q='+encodeURIComponent(v)),j=await r.json();if(j.error)throw Error(j.error);
+    ul.innerHTML='';if(!j.length)ul.append(el('li','wait','কিছু পাওয়া যায়নি'));
+    j.forEach(x=>{const li=el('li'),im=el('img');im.src=x.thumb;im.alt='';const d=el('div');d.append(el('div','a',x.title),el('div','mut',(x.channel||'')+(x.duration?' · '+fmt(x.duration):'')));
+      li.append(im,d);li.onclick=()=>{ul.innerHTML='';resolve(x.url,x.title)};ul.append(li)})}
+  catch(e){ul.innerHTML='';const li=el('li','wait','⚠ '+e.message);li.style.color='#d92d20';li.style.fontStyle='normal';ul.append(li)}}
+function upload(f){if(!f)return;if(f.size>200*1024*1024)return toast('File 200MB-er beshi',1);const fd=new FormData();fd.append('file',f);addTrack(f.name,fetch('/api/upload',{method:'POST',body:fd}))}
+$('#addb').onclick=go;$('#inp').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+$('#drop').onclick=()=>$('#file').click();$('#file').onchange=e=>{upload(e.target.files[0]);e.target.value=''};
+['dragover','dragenter'].forEach(ev=>addEventListener(ev,e=>{e.preventDefault();document.body.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>addEventListener(ev,e=>{e.preventDefault();document.body.classList.remove('drag');if(ev==='drop')upload(e.dataTransfer.files[0])}));
+addEventListener('paste',e=>{const t=(e.clipboardData.getData('text')||'').trim();if(/^https?:\/\//i.test(t)&&document.activeElement!==$('#inp')&&joined)resolve(t,'লিংক থেকে audio আনা হচ্ছে…')});
+
+/* ---- controls ---- */
+$('#pp').onclick=()=>send({t:st.playing?'pause':'play'});
+$('#prev').onclick=()=>send({t:'prev'});$('#next').onclick=()=>send({t:'next'});$('#loop').onclick=()=>send({t:'loop'});
+$('#seek').onchange=e=>send({t:'seek',pos:+e.target.value});
+$('#vol').oninput=e=>{if(gain)gain.gain.value=+e.target.value};
+$('#lat').oninput=e=>{manual=+e.target.value;$('#latv').textContent=manual+' ms';store.set('sb_lat',manual)};
+$('#lat').onchange=()=>apply();
+manual=+store.get('sb_lat')||0;$('#lat').value=manual;$('#latv').textContent=manual+' ms';
+$('#copy').onclick=()=>navigator.clipboard.writeText(inviteUrl()).then(()=>toast('Invite link copy হয়েছে'),()=>toast(inviteUrl()));
+function inviteUrl(){return (['localhost','127.0.0.1'].includes(location.hostname)&&lanUrl?lanUrl:location.origin)+'/#'+room}
+fetch('/api/status').then(r=>r.json()).then(x=>{const m=[];if(!x.yt)m.push('yt-dlp install/PATH-e nei — YouTube search ar link kaj korbe na');if(!x.ffmpeg)m.push('ffmpeg install/PATH-e nei');if(m.length){const w=$('#warn');w.textContent='⚠ Server: '+m.join(' · ')+'. README-r step 1 dekho, tarpor start.bat abar chalao.';w.hidden=false}}).catch(()=>{});
+fetch('/api/info').then(r=>r.json()).then(i=>{if(i.lan[0])lanUrl='http://'+i.lan[0]+':'+i.port}).catch(()=>{}).finally(()=>{
+  const u=inviteUrl();$('#qr').src='/api/qr?u='+encodeURIComponent(u);$('#invt').textContent=u+(u.includes('localhost')?' (শুধু এই PC-তে কাজ করবে)':'')});
+
+$('#go').onclick=async()=>{
+  const nm=($('#name').value||'').trim()||('Device-'+Math.floor(Math.random()*90+10));devName=nm;store.set('sb_name',nm);
+  ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+  gain=ctx.createGain();an=ctx.createAnalyser();an.fftSize=256;fd=new Uint8Array(an.frequencyBinCount);gain.connect(an);an.connect(ctx.destination);
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch{}
+  joined=true;$('#gate').remove();connect();};
+$('#name').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.state!=='running')ctx.resume()});
+render();
+</script>
+</body>
+</html>
