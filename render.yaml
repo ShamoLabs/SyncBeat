@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: syncbeat
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
